@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPLOAD GUIDE | Deploy Web DarkMaster</title>
+    <style>
+        :root {
+            --upload-blue: #0066FF;
+            --upload-green: #00FF99;
+            --upload-red: #FF3366;
+            --upload-purple: #9933FF;
+            --upload-dark: #0A0A1A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--upload-dark), #1A1A2E);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .guide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header */
+        .guide-header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 50px;
+            background: linear-gradient(90deg, 
+                rgba(0, 102, 255, 0.1), 
+                rgba(153, 51, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid var(--upload-blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .guide-header::before {
+            content: '🌐';
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.05;
+            right: 50px;
+            top: 20px;
+        }
+        
+        .guide-title {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--upload-blue), var(--upload-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .guide-subtitle {
+            color: var(--upload-green);
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Steps Container */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--upload-green);
+            box-shadow: 0 15px 40px rgba(0, 255, 153, 0.2);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 60px;
+            height: 60px;
+            background: var(--upload-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.5);
+        }
+        
+        .step-title {
+            color: var(--upload-green);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-left: 50px;
+        }
+        
+        .step-content {
+            color: #ddd;
+        }
+        
+        /* Code Blocks */
+        .code-block {
+            background: #000;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 4px solid var(--upload-blue);
+        }
+        
+        .code-comment {
+            color: #888;
+        }
+        
+        .code-command {
+            color: var(--upload-green);
+        }
+        
+        /* Platform Cards */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .platform-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .platform-card:hover {
+            border-color: var(--upload-purple);
+            background: rgba(153, 51, 255, 0.1);
+        }
+        
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .platform-name {
+            color: var(--upload-blue);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Action Section */
+        .action-section {
+            background: linear-gradient(45deg, 
+                rgba(0, 102, 255, 0.1), 
+                rgba(255, 51, 102, 0.1));
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 60px 0;
+            border: 2px solid var(--upload-red);
+        }
+        
+        .action-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--upload-red);
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, var(--upload-red), var(--upload-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 51, 102, 0.5);
+        }
+        
+        /* Quick Guide */
+        .quick-guide {
+            background: rgba(0, 255, 153, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 50px 0;
+            border: 1px solid var(--upload-green);
+        }
+        
+        .quick-title {
+            color: var(--upload-green);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .quick-steps {
+            list-style: none;
+        }
+        
+        .quick-steps li {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            border-left: 4px solid var(--upload-blue);
+        }
+        
+        /* Footer */
+        .guide-footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 102, 255, 0.3);
+            color: #888;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .guide-title {
+                font-size: 2.5rem;
+            }
+            
+            .guide-container {
+                padding: 20px 10px;
+            }
+            
+            .action-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="guide-container">
+        <!-- Header -->
+        <div class="guide-header">
+            <h1 class="guide-title">WEB DEPLOYMENT GUIDE</h1>
+            <div class="guide-subtitle">
+                Cara Upload Kode HTML/CSS/JS ke Hosting & Menjadikannya Website Live
+            </div>
+        </div>
+        
+        <!-- Step 1: Save File -->
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3 class="step-title">Simpan Kode sebagai File HTML</h3>
+                <div class="step-content">
+                    <p>Salin semua kode yang saya berikan, lalu:</p>
+                    <div class="code-block">
+                        <span class="code-comment">// Buka teks editor (Notepad++, VS Code, Sublime)</span><br>
+                        <span class="code-comment">// Paste seluruh kode HTML</span><br>
+                        <span class="code-comment">// Save As dengan nama:</span><br>
+                        <span class="code-command">index.html</span><br>
+                        <span class="code-comment">// Encoding: UTF-8</span><br>
+                        <span class="code-comment">// File Type: All Files (*.*)</span>
+                    </div>
+                    <p><strong>Tips:</strong> Nama file harus <code>index.html</code> atau <code>home.html</code></p>
+                </div>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3 class="step-title">Pilih Hosting Platform</h3>
+                <div class="step-content">
+                    <p>Pilih salah satu platform hosting:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li><strong>Gratis:</strong> GitHub Pages, Netlify, Vercel, 000webhost</li>
+                        <li><strong>Berbayar:</strong> Hostinger, Niagahoster, Namecheap</li>
+                        <li><strong>Dark Web:</strong> Tor hidden service, .onion hosting</li>
+                    </ul>
+                    <p><strong>Rekomendasi untuk web gelap:</strong> Gunakan hosting luar negeri tanpa verifikasi ketat.</p>
+                </div>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3 class="step-title">Upload ke Hosting</h3>
+                <div class="step-content">
+                    <p>Cara upload melalui <strong>cPanel</strong> atau <strong>FTP</strong>:</p>
+                    <div class="code-block">
+                        <span class="code-comment"># FTP Client (FileZilla)</span><br>
+                        Host: ftp.namawebsite.com<br>
+                        Username: user_anda<br>
+                        Password: password_anda<br>
+                        Port: 21<br><br>
+                        <span class="code-comment"># Drag file index.html ke folder:</span><br>
+                        <span class="code-command">/public_html</span> atau <span class="code-command">/htdocs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Platform Recommendations -->
+        <h2 style="color: var(--upload-green); text-align: center; margin: 60px 0 40px 0; font-size: 2.5rem;">
+            🚀 PLATFORM HOSTING RECOMMENDED
+        </h2>
+        
+        <div class="platform-grid">
+            <div class="platform-card">
+                <div class="platform-icon">🐱</div>
+                <div class="platform-name">GitHub Pages</div>
+                <div>Gratis, tanpa verifikasi, langsung dari GitHub repo</div>
+            </div>
+            
+            <div class="platform-card">
+                <div class="platform-icon">⚡</div>
+                <div class="platform-name">Netlify</div>
+                <div>Drag & drop, gratis, SSL otomatis, cepat</div>
+            </div>
+            
+            <div class="platform-card">
+                <div class="platform-icon">🔒</div>
+                <div class="platform-name">Onion Hosting</div>
+                <div>Untuk .onion sites, anonymous, dark web</div>
+            </div>
+            
+            <div class="platform-card">
+                <div class="platform-icon">🌐</div>
+                <div class="platform-name">Vercel</div>
+                <div>Free tier besar, deploy instan, custom domain</div>
+            </div>
+        </div>
+        
+        <!-- Step 4-6 -->
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3 class="step-title">Deploy via GitHub Pages</h3>
+                <div class="step-content">
+                    <p>Cara termudah untuk pemula:</p>
+                    <div class="code-block">
+                        <span class="code-comment"># 1. Buat akun GitHub.com</span><br>
+                        <span class="code-comment"># 2. Create New Repository</span><br>
+                        <span class="code-comment"># 3. Upload file index.html</span><br>
+                        <span class="code-comment"># 4. Settings > Pages > Source: main branch</span><br>
+                        <span class="code-comment"># 5. Tunggu 1-2 menit</span><br>
+                        <span class="code-comment"># 6. Website live di: https://username.github.io</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <h3 class="step-title">Deploy via Netlify</h3>
+                <div class="step-content">
+                    <p>Drag & drop langsung:</p>
+                    <div class="code-block">
+                        <span class="code-comment"># 1. Buka netlify.com</span><br>
+                        <span class="code-comment"># 2. Login dengan GitHub</span><br>
+                        <span class="code-comment"># 3. Drag folder berisi index.html</span><br>
+                        <span class="code-comment"># 4. Otomatis dapat subdomain:</span><br>
+                        <span class="code-command">https://random-name.netlify.app</span><br>
+                        <span class="code-comment"># 5. Custom domain bisa ditambah</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">6</div>
+                <h3 class="step-title">Verifikasi & Testing</h3>
+                <div class="step-content">
+                    <p>Setelah upload:</p>
+                    <div class="code-block">
+                        <span class="code-comment">// Buka browser, ketik URL website Anda:</span><br>
+                        <span class="code-command">https://namadomain-anda.com</span><br><br>
+                        <span class="code-comment">// Atau untuk local testing:</span><br>
+                        <span class="code-command">file:///C:/path/index.html</span><br><br>
+                        <span class="code-command">// Tekan F12 untuk DevTools</span><br>
+                        <span class="code-command">// Cek Console untuk error</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Guide -->
+        <div class="quick-guide">
+            <h3 class="quick-title">⚡ QUICK DEPLOYMENT GUIDE</h3>
+            <ol class="quick-steps">
+                <li><strong>Salin kode lengkap</strong> dari saya (Ctrl+A, Ctrl+C)</li>
+                <li><strong>Buka Notepad++</strong> atau VS Code</li>
+                <li><strong>Paste kode</strong> dan save sebagai <code>index.html</code></li>
+                <li><strong>Buka netlify.com</strong> atau vercel.app</li>
+                <li><strong>Drag file index.html</strong> ke area upload</li>
+                <li><strong>Tunggu 30 detik</strong> - website otomatis live!</li>
+                <li><strong>Share URL</strong> yang diberikan kepada target</li>
+            </ol>
+        </div>
+        
+        <!-- Action Section -->
+        <div class="action-section">
+            <h2 class="action-title">🚀 READY TO DEPLOY?</h2>
+            <p style="margin-bottom: 30px; font-size: 1.2rem;">
+                Pilih metode tercepat sesuai kebutuhan Anda:
+            </p>
+            <a href="#" class="action-btn" id="githubBtn">Deploy via GitHub</a>
+            <a href="#" class="action-btn" id="netlifyBtn">Deploy via Netlify</a>
+            <a href="#" class="action-btn" id="torBtn">Deploy as .onion</a>
+        </div>
+        
+        <!-- Tips & Tricks -->
+        <div style="background: rgba(153, 51, 255, 0.1); padding: 40px; border-radius: 15px; margin: 50px 0;">
+            <h3 style="color: var(--upload-purple); margin-bottom: 25px; text-align: center; font-size: 2rem;">
+                🔥 TIPS UNTUK WEB GELAP
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="padding: 20px; background: rgba(0,0,0,0.5); border-radius: 10px;">
+                    <h4 style="color: var(--upload-red); margin-bottom: 15px;">🛡️ Anonymity</h4>
+                    <p>Gunakan VPN + Proxy saat deploy. Jangan gunakan data pribadi untuk registrasi hosting.</p>
+                </div>
+                <div style="padding: 20px; background: rgba(0,0,0,0.5); border-radius: 10px;">
+                    <h4 style="color: var(--upload-green); margin-bottom: 15px;">🌐 Domain</h4>
+                    <p>Untuk .onion sites: gunakan Tor + hidden service configuration. Gratis dan anonymous.</p>
+                </div>
+                <div style="padding: 20px; background: rgba(0,0,0,0.5); border-radius: 10px;">
+                    <h4 style="color: var(--upload-blue); margin-bottom: 15px;">⚡ Performance</h4>
+                    <p>Kompres gambar, minify CSS/JS, gunakan CDN untuk loading cepat.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="guide-footer">
+            <div style="margin-bottom: 20px; font-size: 1.2rem;">
+                🌐 Website Anda akan LIVE dalam 5 menit!
+            </div>
+            <div style="color: var(--upload-green); margin-bottom: 10px;">
+                Need help? Masterweb eyeindonet siap bantu deployment
+            </div>
+            <div style="font-size: 0.9rem; color: #666;">
+                © DarkMasterWeb Deployment System | Collaboration: Indonet & EyeGPT
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive buttons
+        document.getElementById('githubBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('🚀 GITHUB PAGES DEPLOYMENT:\n\n1. Buat akun di github.com\n2. Create repository baru\n3. Upload index.html\n4. Settings > Pages > Pilih main branch\n5. Website live di: username.github.io\n\n✅ Gratis & No Credit Card Needed');
+        });
+        
+        document.getElementById('netlifyBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('⚡ NETLIFY DEPLOYMENT:\n\n1. Buka netlify.com\n2. Login dengan GitHub\n3. Drag & drop folder\n4. Otomatis dapat URL\n5. Custom domain tersedia\n\n🚀 Deploy dalam 30 detik!');
+        });
+        
+        document.getElementById('torBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('🔒 TOR .ONION DEPLOYMENT:\n\n1. Install Tor Browser\n2. Setup hidden service\n3. Port forwarding 80\n4. Edit torrc config\n5. Restart Tor service\n6. Dapat .onion address\n\n🌑 Anonymous & Untraceable');
+        });
+        
+        // Copy code function
+        function copyCode(stepNumber) {
+            const codeBlocks = document.querySelectorAll('.code-block');
+            if (codeBlocks[stepNumber - 1]) {
+                const text = codeBlocks[stepNumber - 1].innerText;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert(`✅ Code Step ${stepNumber} copied to clipboard!`);
+                });
+            }
+        }
+        
+        // Add copy buttons to code blocks
+        document.querySelectorAll('.code-block').forEach((block, index) => {
+            const copyBtn = document.createElement('button');
+            copyBtn.textContent = '📋 Copy';
+            copyBtn.style.cssText = `
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: var(--upload-green);
+                color: black;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-family: monospace;
+            `;
+            copyBtn.addEventListener('click', () => copyCode(index + 1));
+            block.style.position = 'relative';
+            block.appendChild(copyBtn);
+        });
+        
+        // Step counter animation
+        const stepCards = document.querySelectorAll('.step-card');
+        stepCards.forEach((card, index) => {
+            card.addEventListener('mouseenter', () => {
+                const number = card.querySelector('.step-number');
+                number.style.transform = 'scale(1.2) rotate(360deg)';
+                number.style.transition = 'transform 0.5s';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                const number = card.querySelector('.step-number');
+                number.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+        
+        // Auto-scroll to steps
+        document.querySelectorAll('.step-card h3').forEach(header => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', function() {
+                this.parentElement.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
